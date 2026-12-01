@@ -8,34 +8,35 @@
 
 ## 1. Problem and outcome
 
-- **Problem**: Staff handling claims need fast, accurate access to procedures in HTML Claim operation documents. Currently, claims operations depend heavily on individual claims operator knowledge, which is inconsistent across the team. Manual searching is slow and error-prone; different staff apply procedures differently and may lack awareness of standardized processes. A chatbot integrated into Microsoft Teams could answer procedure questions in real time using the actual procedure documents as the authoritative source, helping standardize claim operation knowledge across all staff.
-- **Outcome**: Staff ask the claims chatbot questions within Teams, receive accurate procedure guidance backed by the actual HTML documents, and have a clear audit trail of which procedure was consulted for each claim decision.
-- **Not decided yet**: which HTML documents are included, how retrieval quality is validated, what happens when the chatbot cannot find a relevant procedure, the confidence threshold for answers, and how answers are cited/linked back to source procedures.
+- **Problem**: Staff handling claims need fast, accurate access to guidance from Claims Operation MD files. Currently, claims operations depend heavily on individual claims operator knowledge, which is inconsistent across the team. Manual searching is slow and error-prone; different staff apply procedures differently and may lack awareness of standardized processes. A chatbot integrated into Microsoft Teams could answer "how to process this claim" questions in real time using the actual Claims Operation documents as the authoritative source, helping standardize claim operation knowledge across all staff.
+- **Outcome**: Staff ask the claims chatbot questions within Teams, receive accurate claim processing guidance backed by the actual Claims Operation MD files, and have a clear audit trail of which documentation was consulted for each claim decision.
+- **Not decided yet**: which specific Claims Operation MD files are included, how retrieval quality is validated, the confidence threshold for answers, the exact format and depth of citations/linked documentation, and the escalation process to claim processors.
 
 ## 2. Constraints
 
-- Retrieve answers only from HTML Claim operation procedure documents; never generate guidance without a document source.
+- Retrieve answers only from Claims Operation MD files; never generate guidance without a document source.
 - Operate within Microsoft Teams; do not require staff to switch applications.
-- Use a vector database for semantic retrieval (RAG: Retrieval-Augmented Generation).
-- Do not assume all procedures are covered or complete in the source documents.
-- Every answer must be traceable to the source procedure document and section.
+- Use a vector database for semantic retrieval (RAG: Retrieval-Augmented Generation). The software chunks, indexes, and vectorizes Claims Operation MD files into the vector database.
+- Do not assume all claim scenarios are covered or complete in the source documents.
+- Every answer must be traceable to the source Claims Operation MD file and section.
+- When the chatbot cannot find sufficient information to answer, it must escalate to a claim processor for further processing, never guessing or hallucinating answers.
 - Synthetic data only. Never use real claim data, personally identifiable information, or confidential procedures.
 
 ## 3. Synthetic examples
 
 | Interaction | Query | Expected behavior |
 | --- | --- | --- |
-| Claims-Chat-20261201-001 | "What documents do I need for a home damage claim?" | Chatbot retrieves relevant procedure from HTML docs, cites the section, and provides the answer in Teams. |
-| Claims-Chat-20261201-002 | "How long should claim approval take?" | Chatbot retrieves procedure with timelines, cites source document and section number. |
-| Claims-Chat-20261201-003 | "What is the process for handling fraudulent claims?" | Chatbot retrieves relevant procedure or returns "I cannot find a specific procedure for this. Please contact your supervisor." |
-| Claims-Chat-20261201-004 | "Tell me a joke about insurance." | Chatbot declines to answer; this falls outside claim procedures. Returns "I can only help with claim operation procedures." |
+| Claims-Chat-20261201-001 | "What documents do I need for a home damage claim?" | Chatbot retrieves relevant section from Claims Operation MD files, cites the source file and section, and provides the answer in Teams. |
+| Claims-Chat-20261201-002 | "How long should claim approval take?" | Chatbot retrieves claim processing guidance with timelines from MD files, cites source file and section number. |
+| Claims-Chat-20261201-003 | "What is the process for handling fraudulent claims?" | Chatbot retrieves relevant guidance from MD files or escalates: "I cannot find specific guidance in the documentation. Please consult with a claim processor." |
+| Claims-Chat-20261201-004 | "Tell me a joke about insurance." | Chatbot declines to answer; this falls outside claim processing. Returns "I can only help with claim processing guidance. Please ask about how to handle a specific claim scenario." |
 
 ## 4. Open questions
 
-1. Which specific HTML Claim operation procedure documents are included in the vector database, and how is completeness validated?
+1. Which specific Claims Operation MD files are included in the vector database, and how is completeness validated?
 2. What is the retrieval confidence threshold, and what does the chatbot do when confidence is below threshold?
-3. How is an answer formatted and cited? (What level of detail from the source document is shown to staff?)
-4. What happens when the chatbot's retrieval returns multiple candidate procedures? Does it rank them or ask for clarification?
-5. How is the vector database updated when procedures change or new HTML documents are added?
-6. What guardrails prevent the chatbot from generating answers that are not in the source documents (hallucination prevention)?
-7. How is the Teams integration authenticated and authorized—does each staff member have the same access to procedures?
+3. How is an answer formatted and cited? (What level of detail from the source MD file is shown to staff—full section, summary, or link only?)
+4. What happens when the chatbot's retrieval returns multiple candidate sections from different MD files? Does it rank them, combine them, or escalate?
+5. How is the vector database updated when Claims Operation MD files change or new files are added?
+6. What is the escalation workflow when the chatbot cannot answer? Who is notified, and how quickly must they respond?
+7. How is the Teams integration authenticated and authorized—does each staff member have the same access to all Claims Operation guidance?
