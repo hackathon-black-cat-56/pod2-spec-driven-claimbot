@@ -8,4 +8,4 @@ We will ingest Claims Operation MD files, chunk them, index them, and vectorize 
 
 ## Non-goals
 <!-- What this change deliberately does not do. -->
-This solution guides claims processors on how to process a claim with supporting information from the Claims Operation documentation. It does not automatically process a claim. When the chatbot cannot find sufficient guidance in the documentation, it escalates to a claim processor or subject matter expert for further processing; it does not guess or hallucinate answers.
+This solution guides claims processors on how to process a claim with supporting information from the Claims Operation documentation. It does not automatically process a claim. When in doubt—whether the question is out-of-domain or the answer is not found in the documentation—the chatbot escalates with "I don't have guidance on this. Please bring this back to [escalation point] for further processing." It never guesses or hallucinates answers.
